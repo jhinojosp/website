@@ -36,9 +36,14 @@ const year = new Date().getFullYear();
   .footer__links {
     list-style: none;
     display: flex;
-    gap: var(--space-3);
     margin: 0;
     padding: 0;
+  }
+
+  .footer__links li:not(:last-child)::after {
+    content: '·';
+    margin: 0 0.6em;
+    color: var(--color-text-muted);
   }
 
   .footer__links a {

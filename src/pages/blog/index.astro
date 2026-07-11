@@ -16,15 +16,17 @@ const categories = ['all', 'travel', 'food', 'general'] as const;
   </div>
 
   <div class="container">
-    <div class="filters" role="group" aria-label="Filter by category">
+    <ul class="filters" role="group" aria-label="Filter by category">
       {
         categories.map((cat) => (
-          <button class="filter-btn" data-category={cat} type="button">
-            {cat === 'all' ? 'All' : cat[0].toUpperCase() + cat.slice(1)}
-          </button>
+          <li>
+            <button class="filter-btn" data-category={cat} type="button">
+              {cat === 'all' ? 'All' : cat[0].toUpperCase() + cat.slice(1)}
+            </button>
+          </li>
         ))
       }
-    </div>
+    </ul>
 
     <ul class="post-list">
       {posts.map((post) => <PostCard post={post} />)}
@@ -42,18 +44,30 @@ const categories = ['all', 'travel', 'food', 'general'] as const;
   }
 
   .filters {
+    list-style: none;
     display: flex;
-    gap: var(--space-1);
-    margin-bottom: var(--space-4);
+    margin: 0 0 var(--space-4);
+    padding: 0;
     flex-wrap: wrap;
   }
 
+  .filters li:not(:last-child)::after {
+    content: '·';
+    margin: 0 0.6em;
+    color: var(--color-text-muted);
+  }
+
+  .filters li {
+    display: flex;
+    align-items: baseline;
+  }
+
   .filter-btn {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    padding: 0.4rem 0.9rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-border);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid transparent;
     background: transparent;
     color: var(--color-text-muted);
     cursor: pointer;
@@ -64,9 +78,8 @@ const categories = ['all', 'travel', 'food', 'general'] as const;
   }
 
   .filter-btn[aria-pressed='true'] {
-    background: var(--color-text);
-    color: var(--color-bg);
-    border-color: var(--color-text);
+    color: var(--color-text);
+    border-bottom-color: var(--color-text);
   }
 
   .post-list {

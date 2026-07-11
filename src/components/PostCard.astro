@@ -1,5 +1,4 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -7,7 +6,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, pubDate, category, cover, coverAlt } = post.data;
+const { title, description, pubDate, category } = post.data;
 const formattedDate = pubDate.toLocaleDateString('en-US', {
   year: 'numeric',
   month: 'long',
@@ -18,18 +17,9 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
 
 <li class="post-card" data-post-category={category}>
   <a href={`/blog/${post.id}`} class="post-card__link">
-    {
-      cover && (
-        <div class="post-card__image">
-          <Image src={cover} alt={coverAlt ?? ''} width={240} height={240} loading="lazy" />
-        </div>
-      )
-    }
-    <div class="post-card__body">
-      <p class="eyebrow">{category} · {formattedDate}</p>
-      <h2>{title}</h2>
-      <p class="text-muted">{description}</p>
-    </div>
+    <span class="post-card__date">{formattedDate}</span>
+    <h2>{title}</h2>
+    <p class="text-muted">{description}</p>
   </a>
 </li>
 
@@ -39,45 +29,28 @@ const formattedDate = pubDate.toLocaleDateString('en-US', {
   }
 
   .post-card__link {
-    display: flex;
-    gap: var(--space-3);
-    align-items: center;
+    display: block;
     text-decoration: none;
     color: inherit;
     padding: var(--space-3) 0;
   }
 
-  .post-card__image {
-    flex: none;
-    width: 7rem;
-    height: 7rem;
-    overflow: hidden;
-    border-radius: 4px;
+  .post-card__date {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--color-text-muted);
   }
 
-  .post-card__image :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .post-card h2 {
+    font-size: 1.2rem;
+    margin: 0.2em 0 0.3em;
   }
 
-  .post-card__body h2 {
-    font-size: 1.3rem;
-    margin: 0.15em 0 0.3em;
-  }
-
-  .post-card__body p:last-child {
+  .post-card p:last-child {
     margin-bottom: 0;
   }
 
   .post-card:hover h2 {
-    color: var(--color-accent);
-  }
-
-  @media (max-width: 480px) {
-    .post-card__image {
-      width: 4.5rem;
-      height: 4.5rem;
-    }
+    text-decoration: underline;
   }
 </style>

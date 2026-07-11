@@ -74,8 +74,7 @@ const photosToShow = featuredPhotos.length > 0 ? featuredPhotos : allPhotos.slic
   }
 
   .hero__lede {
-    font-size: 1.15rem;
-    font-family: var(--font-serif);
+    font-size: 1.1rem;
   }
 
   .section {
@@ -95,13 +94,14 @@ const photosToShow = featuredPhotos.length > 0 ? featuredPhotos : allPhotos.slic
 
   .section__link {
     font-size: 0.9rem;
+    font-style: italic;
     text-decoration: none;
     color: var(--color-text-muted);
     white-space: nowrap;
   }
 
   .section__link:hover {
-    color: var(--color-accent);
+    color: var(--color-text);
   }
 
   .photo-strip {
@@ -114,18 +114,17 @@ const photosToShow = featuredPhotos.length > 0 ? featuredPhotos : allPhotos.slic
     display: block;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    border-radius: 4px;
+    border: 1px solid var(--color-border);
   }
 
   .photo-strip__item :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.3s ease;
   }
 
-  .photo-strip__item:hover :global(img) {
-    transform: scale(1.04);
+  .photo-strip__item:hover {
+    border-color: var(--color-text-muted);
   }
 
   .post-list {
