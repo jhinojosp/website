@@ -1,0 +1,9 @@
+{
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": false,
+    "editor.unicodeHighlight.ambiguousCharacters": false
+  },
+  "cSpell.enabledLanguageIds": ["markdown", "mdx"],
+  "cSpell.words": ["Astro", "frontmatter", "webp", "Fujifilm"]
+}

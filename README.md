@@ -6,17 +6,33 @@ is plain Markdown files with frontmatter, so writing a post is just editing a te
 
 ## Writing workflow
 
-1. Open this folder in VS Code (or any editor).
-2. Add a new file under `src/content/blog/` or `src/content/photos/` (see below).
+1. Open this folder in VS Code (recommended extensions are in `.vscode/extensions.json` —
+   VS Code will prompt you to install them on first open).
+2. Scaffold a new post: `npm run new-post -- "My Post Title"`. This creates
+   `src/content/blog/my-post-title/index.md` with the frontmatter pre-filled (today's date,
+   `draft: true`) so you can start writing immediately.
 3. Run `npm run dev` and check `localhost:4321` while you write.
-4. Commit and push. If the site is connected to Vercel, it deploys automatically in ~1 minute.
+4. When it's ready, set `draft: false` in the frontmatter.
+5. `git add`, `git commit`, `git push`. Vercel deploys it automatically in ~1 minute.
 
 No build step to remember, no separate publish button — `git push` **is** the publish action.
 
+### Editor setup
+
+This repo ships VS Code recommendations (`.vscode/extensions.json` + `settings.json`):
+- **Code Spell Checker** — flags typos in prose as you type (underline + `Cmd+.` to fix).
+  Neither VS Code nor Sublime supports macOS's system autocorrect, since their editors aren't
+  native text fields — this is the closest equivalent, and it's safer anyway: real autocorrect
+  can silently mangle YAML frontmatter (e.g. turning straight quotes into curly ones, which
+  breaks parsing) or rewrite text inside code blocks.
+- **Markdown All in One** — list continuation, table formatting, and a preview pane.
+- **Astro** — syntax highlighting and IntelliSense for `.astro` files.
+
+Word wrap is on for Markdown by default. Open a terminal with `` Ctrl+` `` for the git workflow.
+
 ### Writing a blog post
 
-Create a folder under `src/content/blog/`, e.g. `src/content/blog/my-new-post/index.md`, with
-an optional `cover.jpg` next to it:
+`npm run new-post -- "My Post Title"` scaffolds this for you (see above). The fields:
 
 ```md
 ---
@@ -78,7 +94,7 @@ src/
 
 Everything visual is driven by CSS custom properties in [`src/styles/global.css`](src/styles/global.css) —
 colors, spacing scale, fonts, and measure (line length) are all defined once at the top. Change
-`--color-accent`, swap the font imports, or adjust `--measure`, and it propagates everywhere
+`--color-link`, swap the font import, or adjust `--measure`, and it propagates everywhere
 without touching individual pages. Because content lives in frontmatter-tagged Markdown rather
 than hardcoded HTML, a full redesign never requires touching the content files.
 
@@ -87,21 +103,17 @@ Dark mode follows the system by default and can be toggled manually (persisted i
 
 ## Commands
 
-| Command             | Action                                      |
-| :------------------- | :------------------------------------------- |
-| `npm install`         | Install dependencies                         |
-| `npm run dev`          | Start the local dev server at `localhost:4321` |
-| `npm run build`        | Build the production site to `./dist/`        |
-| `npm run preview`      | Preview the production build locally          |
-| `npx astro check`      | Type-check the project                        |
+| Command                          | Action                                         |
+| :-------------------------------- | :---------------------------------------------- |
+| `npm install`                      | Install dependencies                            |
+| `npm run new-post -- "Title"`       | Scaffold a new blog post folder with frontmatter |
+| `npm run dev`                       | Start the local dev server at `localhost:4321`  |
+| `npm run build`                     | Build the production site to `./dist/`          |
+| `npm run preview`                   | Preview the production build locally            |
+| `npx astro check`                   | Type-check the project                          |
 
 ## Deployment
 
-This site deploys to [Vercel](https://vercel.com):
-
-1. Push this repo to GitHub.
-2. In Vercel, "Import Project" from that GitHub repo — it auto-detects Astro, no config needed.
-3. Once connected, every push to `main` deploys automatically; pushes to other branches get a
-   preview URL.
-4. Update `site` in [`astro.config.mjs`](astro.config.mjs) to your real domain once you have one
-   (needed for RSS, sitemap, and canonical URLs to be correct).
+Live at [juanhinojosa.xyz](https://juanhinojosa.xyz), hosted on [Vercel](https://vercel.com) and
+connected to the `main` branch of this repo — every `git push` to `main` deploys automatically;
+pushes to other branches get a preview URL.
