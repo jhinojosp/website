@@ -1,0 +1,100 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const allPosts = await getCollection('blog', ({ data }) => !data.draft);
+const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const categories = ['all', 'travel', 'food', 'general'] as const;
+---
+
+<BaseLayout title="Blog" description="Writing on travel, restaurants, and everything else.">
+  <div class="container page-head">
+    <p class="eyebrow">Blog</p>
+    <h1>Notes from the road, the table, and everywhere in between.</h1>
+  </div>
+
+  <div class="container">
+    <div class="filters" role="group" aria-label="Filter by category">
+      {
+        categories.map((cat) => (
+          <button class="filter-btn" data-category={cat} type="button">
+            {cat === 'all' ? 'All' : cat[0].toUpperCase() + cat.slice(1)}
+          </button>
+        ))
+      }
+    </div>
+
+    <ul class="post-list">
+      {posts.map((post) => <PostCard post={post} />)}
+    </ul>
+
+    {posts.length === 0 && <p class="text-muted">No posts yet — check back soon.</p>}
+  </div>
+</BaseLayout>
+
+<style>
+  .page-head {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .filters {
+    display: flex;
+    gap: var(--space-1);
+    margin-bottom: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .filter-btn {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    color: var(--color-text-muted);
+    cursor: pointer;
+  }
+
+  .filter-btn:hover {
+    color: var(--color-text);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-text);
+    color: var(--color-bg);
+    border-color: var(--color-text);
+  }
+
+  .post-list {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+  const items = document.querySelectorAll<HTMLElement>('[data-post-category]');
+
+  function applyFilter(category: string) {
+    for (const item of items) {
+      const show = category === 'all' || item.dataset.postCategory === category;
+      item.style.display = show ? '' : 'none';
+    }
+    for (const btn of buttons) {
+      btn.setAttribute('aria-pressed', String(btn.dataset.category === category));
+    }
+  }
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.category ?? 'all'));
+  }
+
+  applyFilter('all');
+</script>

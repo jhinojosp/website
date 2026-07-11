@@ -1,0 +1,52 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <p class="text-muted">&copy; {year} Juan Hinojosa.</p>
+    <ul class="footer__links">
+      <li><a href="/rss.xml">RSS</a></li>
+      <li><a href="mailto:juanhinojosa23@gmail.com">Email</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-6);
+  }
+
+  .footer__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding-top: var(--space-3);
+    padding-bottom: var(--space-3);
+    font-size: 0.9rem;
+  }
+
+  .footer p {
+    margin: 0;
+  }
+
+  .footer__links {
+    list-style: none;
+    display: flex;
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer__links a {
+    text-decoration: none;
+    color: var(--color-text-muted);
+  }
+
+  .footer__links a:hover {
+    color: var(--color-text);
+  }
+</style>

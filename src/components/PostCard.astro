@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { title, description, pubDate, category, cover, coverAlt } = post.data;
+const formattedDate = pubDate.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<li class="post-card" data-post-category={category}>
+  <a href={`/blog/${post.id}`} class="post-card__link">
+    {
+      cover && (
+        <div class="post-card__image">
+          <Image src={cover} alt={coverAlt ?? ''} width={240} height={240} loading="lazy" />
+        </div>
+      )
+    }
+    <div class="post-card__body">
+      <p class="eyebrow">{category} · {formattedDate}</p>
+      <h2>{title}</h2>
+      <p class="text-muted">{description}</p>
+    </div>
+  </a>
+</li>
+
+<style>
+  .post-card {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-card__link {
+    display: flex;
+    gap: var(--space-3);
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    padding: var(--space-3) 0;
+  }
+
+  .post-card__image {
+    flex: none;
+    width: 7rem;
+    height: 7rem;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+
+  .post-card__image :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .post-card__body h2 {
+    font-size: 1.3rem;
+    margin: 0.15em 0 0.3em;
+  }
+
+  .post-card__body p:last-child {
+    margin-bottom: 0;
+  }
+
+  .post-card:hover h2 {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 480px) {
+    .post-card__image {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+</style>
