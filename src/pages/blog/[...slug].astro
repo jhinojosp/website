@@ -73,7 +73,8 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', dateFormat
 
   .post__header {
     max-width: var(--measure);
-    margin-bottom: var(--space-4);
+    margin: 0 auto var(--space-4);
+    text-align: center;
   }
 
   .post__description {
@@ -92,17 +93,22 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', dateFormat
 
   .post__cover {
     width: 100%;
-    max-width: 62rem;
+    max-width: var(--measure);
+    margin: 0 auto var(--space-4);
     border: 1px solid var(--color-border);
-    margin-bottom: var(--space-4);
+  }
+
+  .prose {
+    margin: 0 auto;
   }
 
   .post__tags {
     list-style: none;
     display: flex;
+    justify-content: center;
     gap: var(--space-2);
     padding: 0;
-    margin: var(--space-4) 0 0;
+    margin: var(--space-4) auto 0;
     max-width: var(--measure);
     flex-wrap: wrap;
     font-size: 0.85rem;
@@ -111,6 +117,7 @@ const formattedUpdatedDate = updatedDate?.toLocaleDateString('en-US', dateFormat
 
   .post__back {
     margin-top: var(--space-4);
+    text-align: center;
   }
 
   .post__back a {
