@@ -8,12 +8,8 @@ const photos = allPhotos.sort((a, b) => b.data.date.valueOf() - a.data.date.valu
 ---
 
 <BaseLayout title="Photography" description="An amateur photography portfolio.">
-  <div class="container page-head">
-    <p class="eyebrow">Photography</p>
-    <h1>A collection of frames from wherever I've been.</h1>
-  </div>
-
   <div class="container">
+    <h1 class="visually-hidden">Photography</h1>
     <div class="gallery">
       {
         photos.map((photo, i) => {
@@ -110,16 +106,11 @@ const photos = allPhotos.sort((a, b) => b.data.date.valueOf() - a.data.date.valu
 </script>
 
 <style>
-  .page-head {
-    padding-top: var(--space-4);
-    padding-bottom: var(--space-3);
-    max-width: var(--measure);
-  }
-
   .gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
     gap: var(--space-3) var(--space-2);
+    margin-top: var(--space-4);
     margin-bottom: var(--space-6);
   }
 

@@ -10,12 +10,8 @@ const categories = ['all', 'travel', 'food', 'general'] as const;
 ---
 
 <BaseLayout title="Blog" description="Writing on travel, restaurants, and everything else.">
-  <div class="container page-head">
-    <p class="eyebrow">Blog</p>
-    <h1>Notes from the road, the table, and everywhere in between.</h1>
-  </div>
-
   <div class="container">
+    <h1 class="visually-hidden">Blog</h1>
     <ul class="filters" role="group" aria-label="Filter by category">
       {
         categories.map((cat) => (
@@ -37,16 +33,10 @@ const categories = ['all', 'travel', 'food', 'general'] as const;
 </BaseLayout>
 
 <style>
-  .page-head {
-    padding-top: var(--space-4);
-    padding-bottom: var(--space-2);
-    max-width: var(--measure);
-  }
-
   .filters {
     list-style: none;
     display: flex;
-    margin: 0 0 var(--space-4);
+    margin: var(--space-4) 0;
     padding: 0;
     flex-wrap: wrap;
   }
