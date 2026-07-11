@@ -30,6 +30,14 @@ This repo ships VS Code recommendations (`.vscode/extensions.json` + `settings.j
 
 Word wrap is on for Markdown by default. Open a terminal with `` Ctrl+` `` for the git workflow.
 
+### Live preview without leaving VS Code
+
+`Cmd+Shift+B` runs the "Start dev server" task (`.vscode/tasks.json`) in a dedicated terminal
+panel. Then `Cmd+Shift+P` → "Simple Browser: Show" → `http://localhost:4321` opens the real
+rendered site in a pane inside the editor — drag it beside your markdown file. It updates live
+as you save, same as the editor's Markdown preview (`Cmd+K V`), but shows the actual site design
+instead of generic markdown styling.
+
 ### Writing a blog post
 
 `npm run new-post -- "My Post Title"` scaffolds this for you (see above). The fields:
