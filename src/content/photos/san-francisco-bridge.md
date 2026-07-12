@@ -10,5 +10,5 @@ geo:
 camera: "iPhone 16 Pro"
 lens: "iPhone 16 Pro back triple camera 15.66mm f/2.8"
 tags: []
-featured: false
+featured: true
 ---

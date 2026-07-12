@@ -6,6 +6,7 @@ category: food
 tags: ["ramen", "local-spots"]
 cover: ./cover.jpg
 coverAlt: "A steaming bowl of ramen with soft-boiled egg and scallions"
+draft: true
 ---
 
 There's a place three blocks from my apartment that I've now been to more times than I'd like to admit. Eight seats, one broth, no menu debate necessary.

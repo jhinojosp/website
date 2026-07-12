@@ -6,6 +6,7 @@ category: travel
 tags: ["japan", "kyoto", "autumn"]
 cover: ./cover.jpg
 coverAlt: "A stone path through a Kyoto temple garden in autumn"
+draft: true
 ---
 
 I went to Kyoto expecting crowds and left thinking about how quiet it can be if you show up early enough.

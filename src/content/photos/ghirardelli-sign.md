@@ -1,5 +1,5 @@
 ---
-title: "Ghirardelli Sign"
+title: ""
 date: 2025-07-25
 image: ./ghirardelli-sign.jpeg
 alt: ""
