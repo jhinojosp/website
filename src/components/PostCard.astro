@@ -7,9 +7,9 @@ interface Props {
 
 const { post } = Astro.props;
 const { title, description, pubDate, category } = post.data;
-const formattedDate = pubDate.toLocaleDateString('en-US', {
+const formattedDate = pubDate.toLocaleDateString('es-ES', {
   year: 'numeric',
-  month: 'long',
+  month: 'short',
   day: 'numeric',
   timeZone: 'UTC',
 });

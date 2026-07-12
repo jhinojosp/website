@@ -9,5 +9,11 @@
     "editor.unicodeHighlight.ambiguousCharacters": false
   },
   "cSpell.enabledLanguageIds": ["markdown", "mdx"],
-  "cSpell.words": ["Astro", "frontmatter", "webp", "Fujifilm"]
+  "cSpell.words": [
+    "Astro",
+    "frontmatter",
+    "webp",
+    "Fujifilm"
+  ],
+  "cSpell.language": "en,es-ES"
 }

@@ -1,7 +1,7 @@
 ---
 title: "Crossing, blue hour"
 date: 2026-01-13
-image: ./photo-tokyo-crossing.jpg
+image: ./crossing-blue-hour.jpg
 alt: "A busy pedestrian crossing in Tokyo at dusk"
 location: "Tokyo, Japan"
 camera: "Fujifilm X100V"

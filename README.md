@@ -62,25 +62,45 @@ one, `npm run dev` will fail loudly with a clear error instead of silently break
 
 ### Adding a photo
 
-Create a file under `src/content/photos/`, e.g. `src/content/photos/some-photo.md`, with the
-image next to it:
+Drop the image file straight into `src/content/photos/` (Finder, `cp`, whatever), then run:
+
+```
+npm run import-photos
+```
+
+This scans that folder for images that don't have a matching `.md` file yet, reads their EXIF
+data, and scaffolds one `<image-name>.md` per photo with title (guessed from the filename), date,
+camera, lens, and location pre-filled where EXIF has them. It never overwrites an existing `.md`
+file, so it's safe to re-run any time — it only picks up what's new.
+
+If a photo has GPS EXIF, its `location` (e.g. "Kyoto, Japan") is looked up automatically via
+OpenStreetMap, and the raw coordinates are saved as `geo: { lat, lng }` — useful later if you
+ever want to filter or map photos by geography. **Double-check locations before publishing** —
+a photo taken at home will happily reveal "San Francisco" (or your exact neighborhood) unless
+you edit or remove the `location`/`geo` fields.
+
+EXIF can't tell you what's *in* a photo, so `alt`, `tags`, and usually `title` still need a
+human:
 
 ```md
 ---
-title: "Photo title"
-date: 2026-04-01
+title: "Photo title"           # guessed from filename — refine it
+date: 2026-04-01                # from EXIF, or file date if EXIF is missing
 image: ./some-photo.jpg
-alt: "Describe the image for accessibility"
-location: "City, Country"   # optional
-camera: "Camera model"      # optional
-lens: "Lens"                 # optional
-tags: ["travel"]
-featured: true                # show on the homepage strip
+alt: "Describe the image for accessibility"   # required, always blank
+location: "City, Country"       # auto-filled from GPS EXIF when present
+geo:                              # auto-filled alongside location
+  lat: 35.0116
+  lng: 135.7681
+camera: "Camera model"          # filled in automatically when EXIF has it
+lens: "Lens"                     # filled in automatically when EXIF has it
+tags: ["travel"]                 # always blank
+featured: true                    # show on the homepage strip, defaults to false
 ---
 ```
 
-That's it — no separate upload step or image resizing needed. Astro generates optimized
-`webp` variants at build time from whatever you drop in.
+No separate upload step or image resizing needed either way — Astro generates optimized `webp`
+variants at build time from whatever's in that folder.
 
 ## Project structure
 
@@ -115,6 +135,7 @@ Dark mode follows the system by default and can be toggled manually (persisted i
 | :-------------------------------- | :---------------------------------------------- |
 | `npm install`                      | Install dependencies                            |
 | `npm run new-post -- "Title"`       | Scaffold a new blog post folder with frontmatter |
+| `npm run import-photos`              | Scaffold metadata for any new images dropped into `src/content/photos/` |
 | `npm run dev`                       | Start the local dev server at `localhost:4321`  |
 | `npm run build`                     | Build the production site to `./dist/`          |
 | `npm run preview`                   | Preview the production build locally            |

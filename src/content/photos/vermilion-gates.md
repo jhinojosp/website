@@ -1,7 +1,7 @@
 ---
 title: "Vermilion gates"
 date: 2026-01-11
-image: ./photo-fushimi-gate.jpg
+image: ./vermilion-gates.jpg
 alt: "A tunnel of vermilion torii gates at Fushimi Inari"
 location: "Kyoto, Japan"
 camera: "Fujifilm X100V"

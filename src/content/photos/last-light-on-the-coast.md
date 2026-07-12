@@ -1,7 +1,7 @@
 ---
 title: "Last light on the coast"
 date: 2025-11-02
-image: ./photo-coast-sunset.jpg
+image: ./last-light-on-the-coast.jpg
 alt: "A coastline at sunset with warm orange light"
 location: "Big Sur, California"
 camera: "Fujifilm X100V"

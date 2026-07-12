@@ -1,16 +1,16 @@
 ---
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/blog', label: 'Blog' },
-  { href: '/photography', label: 'Photography' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'home' },
+  { href: '/blog', label: 'blog' },
+  { href: '/photography', label: 'foto' },
+  { href: '/about', label: 'sobre mi' },
 ];
 const path = Astro.url.pathname;
 ---
 
 <header class="nav">
   <div class="container nav__inner">
-    <a href="/" class="nav__brand">Juan Hinojosa</a>
+    <a href="/" class="nav__brand">juan hinojosa</a>
     <nav aria-label="Primary" class="nav__primary">
       <ul class="nav__links">
         {
@@ -62,11 +62,6 @@ const path = Astro.url.pathname;
     display: flex;
     margin: 0;
     padding: 0;
-  }
-
-  .nav__links li {
-    display: flex;
-    align-items: baseline;
   }
 
   .nav__links li:not(:last-child)::after {

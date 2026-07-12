@@ -27,6 +27,7 @@ const photos = defineCollection({
       image: image(),
       alt: z.string(),
       location: z.string().optional(),
+      geo: z.object({ lat: z.number(), lng: z.number() }).optional(),
       camera: z.string().optional(),
       lens: z.string().optional(),
       tags: z.array(z.string()).default([]),

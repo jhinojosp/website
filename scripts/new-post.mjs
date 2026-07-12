@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { mkdir, writeFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { slugify } from './lib/slugify.mjs';
 
 const title = process.argv.slice(2).join(' ').trim();
 
@@ -9,14 +10,7 @@ if (!title) {
   process.exit(1);
 }
 
-const COMBINING_MARKS = /[\u0300-\u036f]/g;
-
-const slug = title
-  .toLowerCase()
-  .normalize('NFKD')
-  .replace(COMBINING_MARKS, '')
-  .replace(/[^a-z0-9]+/g, '-')
-  .replace(/^-+|-+$/g, '');
+const slug = slugify(title);
 
 const dir = path.join('src', 'content', 'blog', slug);
 const file = path.join(dir, 'index.md');
