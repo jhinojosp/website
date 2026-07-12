@@ -10,5 +10,5 @@ geo:
 camera: "iPhone 16 Pro"
 lens: "iPhone 16 Pro back triple camera 6.765mm f/1.78"
 tags: [travel, san francisco]
-featured: ture
+featured: true
 ---
