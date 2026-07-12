@@ -1,12 +1,12 @@
 ---
-title: "C71686a2 5156 47fb Aca1 E1681e284abf"
-date: 2025-07-23
-image: ./c71686a2-5156-47fb-aca1-e1681e284abf.jpeg
+title: "San Francisco Bridge"
+date: 2025-07-25
+image: ./san-francisco-bridge.jpeg
 alt: ""
 location: "San Francisco, United States"
 geo:
-  lat: 37.80913666666667
-  lng: -122.41273666666666
+  lat: 37.808688333333336
+  lng: -122.475525
 camera: "iPhone 16 Pro"
 lens: "iPhone 16 Pro back triple camera 15.66mm f/2.8"
 tags: []

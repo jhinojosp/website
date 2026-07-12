@@ -1,7 +1,7 @@
 ---
-title: "45aa19a8 2034 4cf3 Beb1 D30655eea3e2"
+title: "Ghirardeilli Sign"
 date: 2025-07-25
-image: ./45aa19a8-2034-4cf3-beb1-d30655eea3e2.jpeg
+image: ./ghirardeilli-sign.jpeg
 alt: ""
 location: "San Francisco, United States"
 geo:
