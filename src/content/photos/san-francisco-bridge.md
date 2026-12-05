@@ -2,7 +2,7 @@
 title: "San Francisco Bridge"
 date: 2025-07-25
 image: ./san-francisco-bridge.jpeg
-alt: ""
+alt: "Close view of a red Golden Gate Bridge tower and suspension cables against a gray, overcast sky"
 location: "San Francisco, United States"
 geo:
   lat: 37.808688333333336
