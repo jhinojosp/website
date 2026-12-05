@@ -2,7 +2,7 @@
 title: "Man in Dock"
 date: 2025-07-23
 image: ./man-in-dock.jpeg
-alt: ""
+alt: "A lone person standing at the end of a wooden pier on San Francisco Bay as pelicans fly past, hills in the distance"
 location: "San Francisco, United States"
 geo:
   lat: 37.80913666666667
